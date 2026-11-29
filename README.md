@@ -336,17 +336,23 @@ const response = await client.backend().identity().getForm("class");
 // Updates an existing identity.
 const response = await client.backend().identity().update("identity_id", new Backend_IdentityUpdate());
 
-// Returns a specific log.
-const response = await client.backend().log().get("log_id");
-
-// Returns a paginated list of logs.
-const response = await client.backend().log().getAll(1, 1, "search", "from", "to", 1, 1, 1, "ip", "userAgent", "method", "path", "header", "body");
+// Returns a specific error.
+const response = await client.backend().log().error().get("error_id");
 
 // Returns a paginated list of log errors.
-const response = await client.backend().log().getAllErrors(1, 1, "search");
+const response = await client.backend().log().error().getAll(1, 1, "search");
 
-// Returns a specific error.
-const response = await client.backend().log().getError("error_id");
+// Returns a specific log message.
+const response = await client.backend().log().message().get("message_id");
+
+// Returns a paginated list of log messages.
+const response = await client.backend().log().message().getAll(1, 1, "search");
+
+// Returns a specific request log.
+const response = await client.backend().log().request().get("request_id");
+
+// Returns a paginated list of request logs.
+const response = await client.backend().log().request().getAll(1, 1, "search", "from", "to", 1, 1, 1, "ip", "userAgent", "method", "path", "header", "body");
 
 // Returns a specific marketplace action.
 const response = await client.backend().marketplace().action().get("user", "name");
